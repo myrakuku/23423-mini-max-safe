@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S2V</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="py-4">
+        <div class="container ml-5 flex items-center">
+            <img src="/images/ITELogo_Blue_White.png" alt="Logo" class="w-12">
+            <p>宏業教育中心<br>Innovation Trend Education Centre</p>
+        </div>
+        <div class="container flex mt-4 ml-10">
+            <ul class="flex space-x-8">
+                <li><a href="/" class="text-gray-500 hover:text-gray-800">T2V</a></li>
+                <li><a href="/I2V_upload" class="text-gray-500 hover:text-gray-800">I2V</a></li>
+                <li><a href="/S2V_upload" class="text-gray-800 hover:text-gray-300 font-extrabold underline">S2V</a></li>
+                <li><a href="/Get" class="text-gray-500 hover:text-gray-800">GET Video</a></li>
+            </ul>
+        </div>
+        <div class="container flex mt-4 ml-10">
+            <ul class="flex space-x-8">
+                <li><a href="/S2V_upload" class="text-gray-500 hover:text-gray-800 ">Upload image</a></li>
+                <li><p class="text-gray-800 hover:text-gray-300 font-extrabold underline">Generate image</p></li>
+                <li><a href="/S2V_url" class="text-gray-500 hover:text-gray-800 ">Upload URL</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="p-5 ml-5">
+        <h1 class="text-gray-800 text-2xl font-bold"><span class="text-yellow-400">Subject Reference</span>-To-Video</h1>
+        <p class="text-gray-800 text-sm mb-6">Aims to create videos featuring a specific, consistent subject (**only face of human) based on provided reference image and a descriptive text prompt. </p>
+
+        <!-- Generate Image: image-01 -->
+        <div class="">
+        <h2 class="text-gray-800 text-xl mb-6">Step 1. Generate Image from Text</span></h1>
+        <p class="mb-1">Prompt</p>
+        <textarea id="image_prompt" rows="7" class="w-full p-2 rounded-md border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500" placeholder="Please enter wording... Text description of the video, up to 2000 characters."></textarea><br>
+        <div class="my-5">
+            <span class="text-gray-800 text-md mb-6 text-center pr-3">Video Model:</span>
+            <select id="image_model" class="border rounded-md border-gray-300">
+                <option value="image-01">image-01</option>
+            </select>
+        </div>
+        <div>
+            <span class="text-gray-800 text-md mb-6 text-center pr-3">Image aspect ratio</span>
+            <select id="image_ratio" class="border rounded-md border-gray-300">
+                <!-- <option value="1:1">1:1 (1024x1024)</option> -->
+                <!-- <option value="16:9">16:9 (1280x720)</option> -->
+                <option value="4:3">4:3 (1152x864)</option>
+                <option value="3:2">3:2 (1248x832)</option>
+                <option value="2:3">2:3 (832x1248)</option>
+                <option value="3:4">3:4 (864x1152)</option>
+                <!-- <option value="9:16">9:16 (720x1280)</option> -->
+                <!-- <option value="21:9">21:9 (1344x576)</option> -->
+            </select>
+        </div>
+        <div class="">
+            <button id="generate-image-btn" class="mt-10 mb-4 bg-gray-800 hover:bg-gray-400 text-white font-semibold py-2 px-4 rounded-md transition duration-200">Generate Image</button>
+        </div>
+        <div>
+            <p id="image_status_process" class="mt-4 text-blue-600"></p>
+            <p id="image_status_success" class="mt-4 text-green-600"></p>
+            <p id="image_status_fail" class="mt-4 text-red-600"></p>
+            <p class="my-5 text-gray-500">Task ID: <span id="image-task-id"></span></p>
+        </div>
+                <!-- 生成的图片显示区域 -->
+                <div id="image-result-container" class="mt-6 mb-4 hidden">
+                    <h3 class="text-lg font-medium mb-3">Generated Image:</h3>
+                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                        <!-- 这里显示生成的图片 -->
+                        <img id="image-gen" src="" width="768px" height="auto" alt="Generated Image">
+                        
+                        <div class="mt-4">
+                            <a id="download-image-btn" href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200 inline-flex items-center">
+                                <i class="fas fa-download mr-2"></i>Download Image
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- S2V -->
+        <div class="">
+        <h2 class="text-gray-800 text-xl mb-6">Step 2. Generate Video from Text + Image</span></h1>
+        <p class="mb-1">Prompt</p>
+        <textarea id="prompt" rows="7" class="w-full p-2 rounded-md border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500" placeholder="Please enter wording... Text description of the video, up to 2000 characters."></textarea><br>
+        <div class="my-5">
+            <span class="text-gray-800 text-md mb-6 text-center pr-3">Video Model:</span>
+            <select id="model" class="border rounded-md border-gray-300">
+                <option value="S2V-01">S2V-01</option>
+            </select>
+        </div>
+        <!-- <div>
+            <span class="text-gray-800 text-md mb-6 text-center pr-3">Video Resolution:</span>
+            <select id="resolution" class="border rounded-md border-gray-300">
+                <option value="512P">512P</option>
+                <option value="768P">768P</option>
+                <option value="1080P">1080P</option>
+                <option value="720P">720P( I2V only)</option>
+            </select>
+        </div> -->
+        <div class="">
+            <button id="generate-btn" class="mt-10 mb-4 bg-gray-800 hover:bg-gray-400 text-white font-semibold py-2 px-4 rounded-md transition duration-200">Generate</button>
+        </div>
+        <div>
+            <p id="status_notice" class="mt-4 text-blue-400"></p>
+            <p id="status_process" class="mt-4 text-blue-600"></p>
+            <p id="status_success" class="mt-4 text-green-600"></p>
+            <p id="status_fail" class="mt-4 text-red-600"></p>
+            <p class="my-5 text-gray-500">Task ID: <span id="task-id"></span></p>
+            <a id="download-btn" href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200 hidden">Download Video</a>
+        </div>
+        </div>
+    </main>
+
+<!-- Gen Photo: image-01 -->
+<script src="/js/gen_image.js"></script>
+
+
+<!-- Gen Video: S2V --> 
+<script src="/js/gen_video_S2V_GEN.js"></script>
+    
+</body>
+</html>

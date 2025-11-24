@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="py-4">
+        <div class="container ml-5 flex items-center">
+            <img src="/images/ITELogo_Blue_White.png" alt="Logo" class="w-12">
+            <p>宏業教育中心<br>Innovation Trend Education Centre</p>
+        </div>
+        <div class="container flex mt-4 ml-10">
+            <ul class="flex space-x-8">
+                <li><a href="/" class="text-gray-500 hover:text-gray-300">T2V</a></li>
+                <li><a href="/I2V_upload" class="text-gray-500 hover:text-gray-800">I2V</a></li>
+                <li><a href="/S2V_upload" class="text-gray-500 hover:text-gray-800">S2V</a></li>
+                <li><a href="/Get" class="text-gray-800 hover:text-gray-800 font-extrabold underline">Get Video</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="p-5 ml-5">
+        <div class="">
+            <h1 class="text-gray-800 text-2xl font-bold mb-6"><span class="text-yellow-400">Download</span> video from task id</h1>
+            <p class="mb-1">Task id</p>
+            <textarea id="task-id" rows="1" class="w-full md:w-4/5 p-2 rounded-md border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500" placeholder="Please enter your task id..."></textarea><br>
+        </div>
+        <div class="">
+            <button id="check-status-btn" class="mt-10 mb-4 bg-gray-800 hover:bg-gray-400 text-white font-semibold py-2 px-4 rounded-md transition duration-200">Request Status</button>
+        </div>
+        <div>
+            <p id="status_process" class="my-4 text-blue-600"></p>
+            <p id="status_success" class="my-4 text-green-600"></p>
+            <p id="status_fail" class="my-4 text-red-600"></p>
+            <a id="download-btn" href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200 hidden">Download Video</a>
+        </div>
+    </div>
+    </main>
+
+<!-- GET Video --> 
+<script src="/js/get.js"></script>
+    
+</body>
+</html>

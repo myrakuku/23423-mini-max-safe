@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';"> -->
+    <title>S2V</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Import the SDK file -->
+    <script
+      type="text/javascript"
+      src="https://gosspublic.alicdn.com/aliyun-oss-sdk-6.18.0.min.js"
+    ></script>
+    <nav class="py-4">
+        <div class="container ml-5 flex items-center">
+            <img src="/images/ITELogo_Blue_White.png" alt="Logo" class="w-12">
+            <p>宏業教育中心<br>Innovation Trend Education Centre</p>
+        </div>
+        <div class="container flex mt-4 ml-10">
+            <ul class="flex space-x-8">
+                <li><a href="/" class="text-gray-500 hover:text-gray-800">T2V</a></li>
+                <li><a href="/I2V_upload" class="text-gray-500 hover:text-gray-800">I2V</a></li>
+                <li><a href="/S2V_upload" class="text-gray-800 hover:text-gray-300 font-extrabold underline">S2V</a></li>
+                <li><a href="/Get" class="text-gray-500 hover:text-gray-800">GET Video</a></li>
+            </ul>
+        </div>
+        <div class="container flex mt-4 ml-10">
+            <ul class="flex space-x-8">
+                <li><p class="text-gray-800 hover:text-gray-300 font-extrabold underline">Upload image</p></li>
+                <li><a href="/S2V_gen" class="text-gray-500 hover:text-gray-800 ">Generate image</a></li>
+                <li><a href="/S2V_url" class="text-gray-500 hover:text-gray-800 ">Upload URL</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="p-5 ml-5">
+        <h1 class="text-gray-800 text-2xl font-bold"><span class="text-yellow-400">Subject Reference</span>-To-Video</h1>
+        <p class="text-gray-800 text-sm mb-6">Aims to create videos featuring a specific, consistent subject (**only face of human) based on provided reference image and a descriptive text prompt. </p>
+
+        <!-- Upload Image: OSS-->
+        <h2 class="text-gray-800 text-xl mb-6">Step 1. Upload your image</h2>
+        <!-- Upload Image: OSS-->
+        <div>
+            <div>
+                <span class="status-indicator offline" id="statusIndicator"></span>
+                <span id="statusText">Connecting to service...</span>
+            </div>
+        
+            <div class="upload-area" id="uploadArea">
+                <h3>Drop files here or click to select</h3>
+                <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.txt">
+                <div class="mt-5">
+                    <button id="uploadBtn" class="bg-blue-500 text-white rounded-lg px-5 py-2">Start Upload</button>
+                    <button id="clearBtn" class="bg-red-500 text-white rounded-lg px-5 py-2">Clear All</button>
+                </div>
+            </div>
+            
+            <div class="progress" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div id="status"></div>
+            <div id="preview" class="preview"></div>
+            <div id="urls"></div>
+        </div>
+
+        <!-- S2V -->
+        <div class="">
+        <h2 class="text-gray-800 text-xl my-6">Step 2. Generate Video from Text + Image</span></h1>
+        <p class="mb-1">Prompt</p>
+        <textarea id="prompt" rows="7" class="w-full p-2 rounded-md border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500" placeholder="Please enter wording... Text description of the video, up to 2000 characters."></textarea><br>
+        <div class="my-5">
+            <span class="text-gray-800 text-md mb-6 text-center pr-3">Video Model:</span>
+            <select id="model" class="border rounded-md border-gray-300">
+                <option value="S2V-01">S2V-01</option>
+            </select>
+        </div>
+        <div class="">
+            <button id="generate-btn" class="mt-10 mb-4 bg-gray-800 hover:bg-gray-400 text-white font-semibold py-2 px-4 rounded-md transition duration-200">Generate</button>
+        </div>
+        <div>
+            <p id="status_notice" class="mt-4 text-blue-400"></p>
+            <p id="status_process" class="mt-4 text-blue-600"></p>
+            <p id="status_success" class="mt-4 text-green-600"></p>
+            <p id="status_fail" class="mt-4 text-red-600"></p>
+            <p class="my-5 text-gray-500">Task ID: <span id="task-id"></span></p>
+            <a id="download-btn" href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200 hidden">Download Video</a>
+        </div>
+        </div>
+    </main>
+    <!-- <script src="/js/oss_check.js"></script> -->
+    <script src="/js/oss.js"></script>
+    <script src="/js/gen_video_S2V_OSS.js"></script>
+    
+</body>
+</html>
